@@ -3,311 +3,517 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Divit Labs | Empowering Digital Vitality</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta name="description" content="Divit Labs provides Consulting, enterprise application development, database solutions, AI and healthcare technology." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Divit Labs | Enterprise Technology & Digital Solutions</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --purple: #6d28d9;
+      --purple-dark: #4c1d95;
+      --teal: #0f766e;
+      --orange: #f97316;
+      --ink: #172033;
+      --muted: #526075;
+      --pale: #f8fafc;
+      --line: #e8eaf1;
+      --white: #ffffff;
+      --shadow: 0 14px 38px rgba(31, 41, 55, 0.08);
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
-      line-height: 1.6;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.65;
     }
+    a { color: inherit; }
+    .container { width: min(1120px, 84%); margin: 0 auto; }
 
     header {
-      background: #ffffff;
-      padding: 18px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,234,241,.85);
+    }
+    .header-inner {
+      min-height: 82px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      gap: 24px;
     }
-
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      height: 52px;
-      width: auto;
-    }
-
-    .brand span {
-      font-size: 26px;
-      font-weight: 800;
-      color: #6d28d9;
-    }
-
-    nav a {
-      margin-left: 24px;
+      gap: 11px;
       text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand img { height: 49px; width: auto; }
+    .brand span { font-size: 25px; font-weight: 800; letter-spacing: -.6px; color: var(--purple); }
+    nav { display: flex; align-items: center; gap: 27px; }
+    nav a {
       color: #475569;
-      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: color .2s ease;
     }
-
-    nav a:hover {
-      color: #6d28d9;
+    nav a:hover { color: var(--purple); }
+    nav .nav-cta {
+      background: var(--purple);
+      color: white;
+      padding: 10px 17px;
+      border-radius: 9px;
     }
+    nav .nav-cta:hover { background: var(--purple-dark); color: white; }
 
     .hero {
-      padding: 100px 8%;
-      text-align: center;
-      background: linear-gradient(135deg, #f3e8ff, #ccfbf1, #fff7ed);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(120deg, #f5efff 0%, #edfbf8 58%, #fff8f1 100%);
+      padding: 78px 0 82px;
     }
-
-    .hero img {
-      width: 170px;
-      margin-bottom: 24px;
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      right: 4%;
+      bottom: -210px;
+      border-radius: 50%;
+      background: rgba(249,115,22,.13);
+      filter: blur(65px);
+      pointer-events: none;
     }
-
-    .hero h1 {
-      font-size: 48px;
-      color: #5b21b6;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      font-size: 20px;
-      max-width: 760px;
-      margin: auto;
-      color: #475569;
-    }
-.hero-right {
-    position: relative;
-}
-
-.hero-right::before {
-    content: "";
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    right: 80px;
-    bottom: 60px;
-    border-radius: 50%;
-    background: rgba(255,107,0,0.12);
-    filter: blur(80px);
-    z-index: 0;
-}
-
-.hero-right img {
-    position: relative;
-    z-index: 1;
-}
-    .tag {
-      display: inline-block;
-      margin-bottom: 18px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #0f766e;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    }
-
-    section {
-      padding: 70px 8%;
-      max-width: 1150px;
-      margin: auto;
-    }
-
-    h2 {
-      font-size: 34px;
-      color: #6d28d9;
-      margin-bottom: 18px;
-    }
-
-    .intro {
-      max-width: 850px;
-      font-size: 18px;
-      color: #475569;
-    }
-
-    .cards {
-      margin-top: 34px;
+    .hero-inner {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 42px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--teal);
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(15,118,110,.12);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .25px;
+      margin-bottom: 22px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    h1 {
+      color: var(--purple-dark);
+      font-size: clamp(38px, 5vw, 57px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      margin-bottom: 21px;
+      max-width: 650px;
+    }
+    .hero-copy {
+      max-width: 610px;
+      color: #475569;
+      font-size: 18px;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 13px 21px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--purple); color: white; box-shadow: 0 8px 18px rgba(109,40,217,.18); }
+    .btn-primary:hover { background: var(--purple-dark); }
+    .btn-secondary { color: var(--purple-dark); border: 1px solid rgba(109,40,217,.25); background: rgba(255,255,255,.65); }
+    .hero-art { position: relative; display: flex; justify-content: center; align-items: center; min-height: 300px; }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,107,0,.13);
+      filter: blur(65px);
+      right: 10%; bottom: 4%;
+    }
+    .hero-art img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(100%, 440px);
+      max-height: 360px;
+      object-fit: contain;
     }
 
+    section { padding: 76px 0; }
+    .section-heading { max-width: 760px; margin-bottom: 34px; }
+    .section-kicker {
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+    h2 {
+      color: var(--purple-dark);
+      font-size: clamp(29px, 3.5vw, 37px);
+      line-height: 1.2;
+      letter-spacing: -.7px;
+      margin-bottom: 14px;
+    }
+    .section-intro { color: var(--muted); font-size: 17px; max-width: 790px; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-note {
+      border-left: 4px solid var(--orange);
+      padding: 21px 24px;
+      background: #fffaf5;
+      border-radius: 0 14px 14px 0;
+      color: #475569;
+    }
+    .about-note strong { display: block; color: var(--purple-dark); margin-bottom: 6px; font-size: 17px; }
+
+    .services-section { background: #f8fafc; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
     .card {
       background: white;
-      padding: 28px;
-      border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-      border-top: 4px solid #14b8a6;
+      padding: 27px 25px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--teal);
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(15,23,42,.045);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card:nth-child(2), .card:nth-child(5) { border-top-color: var(--purple); }
+    .card:nth-child(3) { border-top-color: var(--orange); }
+    .card h3 { color: var(--purple-dark); font-size: 19px; line-height: 1.3; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14.5px; }
+    .card ul { margin: 13px 0 0 18px; color: var(--muted); font-size: 14px; }
+    .card li { margin: 4px 0; }
 
-    .card h3 {
-      color: #0f766e;
-      margin-bottom: 10px;
-      font-size: 22px;
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
     }
+    .approach-item { padding: 23px; border: 1px solid var(--line); border-radius: 14px; }
+    .approach-item .number { color: var(--orange); font-weight: 800; font-size: 13px; letter-spacing: 1px; }
+    .approach-item h3 { color: var(--purple-dark); font-size: 18px; margin: 7px 0; }
+    .approach-item p { color: var(--muted); font-size: 14px; }
 
-    .vision {
-      background: white;
-      border-radius: 24px;
-      padding: 45px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-    }
-
-    .contact {
-      text-align: center;
-    }
-
-    .contact-box {
-      margin-top: 26px;
-      display: inline-block;
-      background: white;
-      padding: 28px 40px;
+    .leadership { background: linear-gradient(120deg, #f7f2ff, #f0fbf9); }
+    .leadership-panel {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(109,40,217,.09);
       border-radius: 20px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      padding: 38px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 35px;
+      align-items: center;
     }
-
-    .contact-box a {
-      color: #6d28d9;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    footer {
+    .leadership-panel p { color: var(--muted); max-width: 760px; }
+    .experience-mark {
+      min-width: 145px;
       text-align: center;
-      padding: 32px 8%;
-      background: #6d28d9;
-      color: white;
-      margin-top: 40px;
+      padding: 18px;
+      border-radius: 15px;
+      background: #f5efff;
+      color: var(--purple-dark);
     }
+    .experience-mark strong { display: block; font-size: 34px; line-height: 1.1; }
+    .experience-mark span { font-size: 12px; font-weight: 700; }
 
-    @media (max-width: 700px) {
-      header {
-        flex-direction: column;
-        gap: 14px;
-      }
+    .contact { text-align: center; }
+    .contact .section-heading { margin: 0 auto 25px; }
+    .contact-panel {
+      display: inline-block;
+      min-width: min(100%, 520px);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 27px 35px;
+      box-shadow: var(--shadow);
+    }
+    .contact-panel p { color: var(--muted); margin: 5px 0; }
+    .contact-panel a { color: var(--purple); text-decoration: none; font-weight: 700; }
+    .contact-panel a:hover { text-decoration: underline; }
 
-      nav a {
-        margin: 0 8px;
-        font-size: 14px;
-      }
+    footer { background: #241044; color: rgba(255,255,255,.82); padding: 27px 0; text-align: center; font-size: 13px; }
+    footer strong { color: white; }
 
-      .hero h1 {
-        font-size: 34px;
-      }
-
-      .hero p {
-        font-size: 17px;
-      }
-
-      .brand img {
-        height: 44px;
-      }
+    @media (max-width: 850px) {
+      .container { width: min(100% - 40px, 680px); }
+      .header-inner { padding: 14px 0; flex-direction: column; gap: 13px; }
+      nav { justify-content: center; flex-wrap: wrap; gap: 12px 20px; }
+      .hero { padding: 60px 0; }
+      .hero-inner, .about-grid { grid-template-columns: 1fr; }
+      .hero-inner { gap: 20px; }
+      .hero-art { min-height: 220px; }
+      .hero-art img { max-height: 270px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 36px); }
+      .brand img { height: 42px; }
+      .brand span { font-size: 23px; }
+      nav { gap: 10px 15px; }
+      nav a { font-size: 13px; }
+      nav .nav-cta { padding: 8px 12px; }
+      .hero { padding: 48px 0 45px; }
+      h1 { font-size: 38px; }
+      .hero-copy { font-size: 16px; }
+      section { padding: 58px 0; }
+      .cards, .approach-grid { grid-template-columns: 1fr; }
+      .leadership-panel { grid-template-columns: 1fr; padding: 27px 23px; }
+      .experience-mark { justify-self: start; }
+      .contact-panel { padding: 23px 18px; }
     }
   </style>
 </head>
 
 <body>
-
   <header>
-    <div class="brand">
-      <img src="divitlog.png" alt="Divit Labs Logo">
-      <span>Divit Labs</span>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Divit Labs home">
+        <img src="/divitlog.png" alt="Divit Labs logo" />
+        <span>Divit Labs</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#leadership">Leadership</a>
+        <a class="nav-cta" href="#contact">Contact Us</a>
+      </nav>
     </div>
-
-    <nav>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#vision">Vision</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </header>
 
-<section class="hero">
-
-    <div class="hero-left">
-        <div class="tag">AI · Healthcare · Software</div>
-
-        <h1>Empowering Digital Vitality</h1>
-
-        <p class="subtitle">
-            Building intelligent software solutions, AI-powered systems,
-            healthcare technology, and modern digital products for real-world impact.
-        </p>
-
-        <a href="#contact" class="btn">Contact Us</a>
-    </div>
-
-    <div class="hero-right">
-        <img src="img1.png" alt="Technology Illustration">
-    </div>
-
-</section>
-
-  <section id="about">
-    <h2>About Divit Labs</h2>
-    <p class="intro">
-      Divit Labs is a technology-focused company creating scalable, reliable,
-      and user-centric digital solutions across artificial intelligence,
-      healthcare, automation, enterprise systems, and software engineering.
-    </p>
-  </section>
-
-  <section id="services">
-    <h2>Our Services</h2>
-
-    <div class="cards">
-      <div class="card">
-        <h3>AI Solutions</h3>
-        <p>Machine learning, NLP systems, and intelligent automation for practical business use cases.</p>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <div class="eyebrow">Enterprise Technology · AI · Software</div>
+          <h1>Enterprise Technology Solutions That Move You Forward</h1>
+          <p class="hero-copy">
+            Divit Labs helps organizations solve complex technology challenges through
+            Oracle and enterprise application consulting, custom software development,
+            intelligent automation and digital solutions.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Discuss a Project</a>
+            <a class="btn btn-secondary" href="#services">Explore Our Services</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="/img1.png" alt="Abstract technology illustration representing digital solutions" />
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <h3>Healthcare Technology</h3>
-        <p>Digital healthcare tools and AI-assisted solutions designed to simplify medical information.</p>
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="section-kicker">About Divit Labs</div>
+          <h2>Practical Technology Expertise. Thoughtful Digital Solutions.</h2>
+          <p class="section-intro">
+            Divit Labs is an India-based technology consulting and software development
+            venture working with organizations to build, enhance and support reliable
+            digital systems. We bring together enterprise technology experience and
+            modern engineering practices to deliver solutions grounded in real business needs.
+          </p>
+        </div>
+        <aside class="about-note">
+          <strong>Built around real-world delivery</strong>
+          We focus on understanding the business problem, choosing appropriate
+          technologies and delivering maintainable solutions with clear communication.
+        </aside>
       </div>
+    </section>
 
-      <div class="card">
-        <h3>Software Development</h3>
-        <p>Modern web, mobile, backend, and API development using scalable technology architecture.</p>
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">What We Do</div>
+          <h2>Technology Services for Enterprise Needs</h2>
+          <p class="section-intro">
+            From established enterprise platforms to modern digital products,
+            Divit Labs offers focused technical expertise and development support.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Oracle &amp; Ellucian Banner Consulting</h3>
+            <p>Technical consulting and development support for higher education systems and enterprise applications.</p>
+            <ul>
+              <li>Banner technical support and maintenance</li>
+              <li>PL/SQL and Pro*C development</li>
+              <li>Customizations, integrations and upgrades</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Enterprise Application Development</h3>
+            <p>Reliable application components and tailored software to support business operations.</p>
+            <ul>
+              <li>Backend and web application development</li>
+              <li>API development and system integration</li>
+              <li>Application enhancement and support</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Oracle &amp; Database Solutions</h3>
+            <p>Database-focused development and support for data-driven enterprise environments.</p>
+            <ul>
+              <li>Oracle SQL and PL/SQL</li>
+              <li>Database troubleshooting and optimization</li>
+              <li>Data processing and reporting</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>AI &amp; Intelligent Automation</h3>
+            <p>Practical AI capabilities and automation that help simplify information-heavy workflows.</p>
+            <ul>
+              <li>AI integration and document processing</li>
+              <li>Workflow automation</li>
+              <li>Machine learning applications</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Healthcare Technology</h3>
+            <p>Digital tools that make healthcare information easier to organize, access and understand.</p>
+            <ul>
+              <li>Healthcare application development</li>
+              <li>Medical document and information workflows</li>
+              <li>Digital health solutions</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Technical Consulting &amp; Support</h3>
+            <p>Flexible technical assistance for teams that need additional expertise or delivery capacity.</p>
+            <ul>
+              <li>Project-based consulting</li>
+              <li>Development and maintenance support</li>
+              <li>Technical analysis and problem-solving</li>
+            </ul>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <h3>Enterprise Consulting</h3>
-        <p>Enterprise systems support, database-driven applications, integrations, and workflow solutions.</p>
+    <section id="approach">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Our Approach</div>
+          <h2>Clear Communication. Focused Delivery.</h2>
+          <p class="section-intro">
+            We aim to make technology engagements straightforward, collaborative and aligned
+            with the outcomes that matter to your organization.
+          </p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-item">
+            <span class="number">01 / UNDERSTAND</span>
+            <h3>Understand the Need</h3>
+            <p>We begin by learning about your systems, goals and technical challenges.</p>
+          </article>
+          <article class="approach-item">
+            <span class="number">02 / PLAN</span>
+            <h3>Define the Solution</h3>
+            <p>We identify a practical approach, scope and delivery plan suited to the work.</p>
+          </article>
+          <article class="approach-item">
+            <span class="number">03 / DELIVER</span>
+            <h3>Build &amp; Support</h3>
+            <p>We focus on quality implementation, communication and maintainable outcomes.</p>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="vision">
-    <div class="vision">
-      <h2>Engineering Intelligent Futures</h2>
-      <p>
-        We believe technology should simplify complexity, empower innovation,
-        and create meaningful digital experiences for businesses and individuals.
-      </p>
-    </div>
-  </section>
+    <section id="leadership" class="leadership">
+      <div class="container">
+        <div class="leadership-panel">
+          <div>
+            <div class="section-kicker">Technology Leadership</div>
+            <h2>Experience That Understands Enterprise Technology</h2>
+            <p>
+              Divit Labs is led by Babu Dominic, a technology consultant with more than
+              17 years of IT experience across enterprise application development,
+              Oracle technologies and higher education systems. His background includes
+              work with enterprise technology teams and Ellucian Banner environments.
+              This hands-on experience informs our practical, delivery-focused approach.
+            </p>
+          </div>
+          <div class="experience-mark">
+            <strong>17+</strong>
+            <span>Years of IT experience</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p>Let’s build intelligent digital solutions together.</p>
-
-    <div class="contact-box">
-      <p>Email: <a href="mailto:deplocode@gmail.com">deplocode@gmail.com</a></p>
-      <p>Location: Thrissur, Kerala, India</p>
-    </div>
-  </section>
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Start a Conversation</div>
+          <h2>Have a Project or Technical Challenge?</h2>
+          <p class="section-intro">
+            Tell us what you are looking to achieve. We would be happy to discuss
+            how Divit Labs may be able to support your team.
+          </p>
+        </div>
+        <div class="contact-panel">
+          <!-- Replace this Gmail address with your Divit Labs business email once it is configured. -->
+          <p>Email: <a href="mailto:deplocode@gmail.com">deplocode@gmail.com</a></p>
+          <p>Location: Kerala, India</p>
+          <p>Website: <a href="https://divitlabs.in">divitlabs.in</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    © 2026 Divit Labs · Empowering Digital Vitality
+    <div class="container">© 2026 <strong>Divit Labs</strong> · Empowering Digital Vitality</div>
   </footer>
-
 </body>
 </html>
